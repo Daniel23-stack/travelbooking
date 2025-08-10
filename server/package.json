@@ -1,0 +1,27 @@
+{
+  "name": "travel-booking-app-server",
+  "version": "1.0.0",
+  "description": "Server for the Travel Booking & Itinerary Builder application",
+  "main": "src/index.ts",
+  "scripts": {
+    "start": "ts-node src/index.ts",
+    "dev": "ts-node-dev src/index.ts",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "apollo-server-express": "^3.6.7",
+    "express": "^4.18.2",
+    "graphql": "^15.5.0",
+    "pg": "^8.7.1",
+    "prisma": "^3.6.0",
+    "stripe": "^8.174.0"
+  },
+  "devDependencies": {
+    "ts-node": "^10.4.0",
+    "ts-node-dev": "^1.1.8",
+    "typescript": "^4.5.4"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

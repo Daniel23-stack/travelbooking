@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Booking App - Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-gradient-to-r from-blue-600 to-blue-700 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold text-gray-900">TravelBooker</span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="px-3 py-2 rounded-md text-sm font-medium text-blue-600 bg-blue-50">Home</a>
+                    <a href="#" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">My Trips</a>
+                    <a href="#" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">Bookings</a>
+                </div>
+
+                <!-- User Menu -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <button class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Help</button>
+                    <button class="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-4 py-2 rounded-lg text-sm font-medium transform hover:scale-105 transition-all duration-200">Sign In</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="relative h-screen flex items-center justify-center">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2835&q=80')"></div>
+        
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto animate-fade-in-up">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                Your Next Adventure
+                <span class="block text-blue-400">Awaits</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-12 text-gray-200 max-w-2xl mx-auto leading-relaxed">
+                Discover amazing places, create unforgettable memories, and plan your perfect getaway with ease.
+            </p>
+            
+            <!-- Modern Search Form Container -->
+            <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-4xl mx-auto">
+                <!-- Search Type Tabs -->
+                <div class="flex mb-6 bg-gray-100 rounded-lg p-1">
+                    <button class="flex-1 py-3 px-6 rounded-md font-semibold bg-white text-gray-900 shadow-sm">
+                        <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                        </svg>
+                        Flights
+                    </button>
+                    <button class="flex-1 py-3 px-6 rounded-md font-semibold text-gray-600 hover:text-gray-900">
+                        <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                        Hotels
+                    </button>
+                </div>
+
+                <!-- Search Form -->
+                <form class="space-y-4">
+                    <!-- Location Inputs -->
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="relative">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">From</label>
+                            <div class="relative">
+                                <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                                <input type="text" placeholder="New York (JFK)" class="w-full pl-10 pr-4 py-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-gray-900 placeholder-gray-500">
+                            </div>
+                        </div>
+
+                        <div class="relative">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">To</label>
+                            <div class="relative">
+                                <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                                <input type="text" placeholder="London (LHR)" class="w-full pl-10 pr-4 py-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-gray-900 placeholder-gray-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Date Inputs -->
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="relative">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Departure</label>
+                            <div class="relative">
+                                <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                                <input type="date" class="w-full pl-10 pr-4 py-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-gray-900">
+                            </div>
+                        </div>
+
+                        <div class="relative">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Return</label>
+                            <div class="relative">
+                                <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                                <input type="date" class="w-full pl-10 pr-4 py-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-gray-900">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Passengers -->
+                    <div class="relative">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Passengers</label>
+                        <div class="relative">
+                            <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                            </svg>
+                            <select class="w-full pl-10 pr-4 py-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-gray-900 appearance-none bg-white">
+                                <option>1 Passenger</option>
+                                <option>2 Passengers</option>
+                                <option>3 Passengers</option>
+                                <option>4 Passengers</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Search Button -->
+                    <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold py-4 px-8 rounded-lg transition-all duration-200 transform hover:scale-105 focus:ring-4 focus:ring-blue-300 focus:outline-none shadow-lg hover:shadow-xl">
+                        <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        Search Flights
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="py-20 px-4 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Why Choose Us?</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">We make travel planning simple, affordable, and enjoyable</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="text-center p-8 bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 hover-lift">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-4">Best Prices</h3>
+                    <p class="text-gray-600 leading-relaxed">Compare prices from hundreds of travel sites to find the best deals for your trip.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="text-center p-8 bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 hover-lift">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-4">Easy Planning</h3>
+                    <p class="text-gray-600 leading-relaxed">Create and manage your itineraries with our intuitive planning tools and offline access.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="text-center p-8 bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 hover-lift">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-4">Secure Booking</h3>
+                    <p class="text-gray-600 leading-relaxed">Book with confidence using our secure payment system powered by Stripe.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Authentication Demo Section -->
+    <div class="py-20 px-4 bg-gradient-to-br from-blue-50 to-indigo-100">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">🔐 Authentication System</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Complete user authentication with secure login, registration, and profile management</p>
+            </div>
+
+            <div id="auth-section">
+                <!-- Not Logged In State -->
+                <div id="auth-logged-out" class="space-y-8">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <button onclick="showLoginModal()" class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-8 text-center group hover:scale-105">
+                            <div class="text-4xl mb-4">🔑</div>
+                            <h3 class="text-2xl font-semibold text-gray-900 mb-2">Sign In</h3>
+                            <p class="text-gray-600">Login to your account</p>
+                        </button>
+
+                        <button onclick="showRegisterModal()" class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-8 text-center group hover:scale-105">
+                            <div class="text-4xl mb-4">📝</div>
+                            <h3 class="text-2xl font-semibold text-gray-900 mb-2">Register</h3>
+                            <p class="text-gray-600">Create new account</p>
+                        </button>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h4 class="text-lg font-semibold text-gray-900 mb-4">Demo Credentials:</h4>
+                        <div class="grid md:grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <strong>Email:</strong> john.doe@example.com
+                            </div>
+                            <div>
+                                <strong>Password:</strong> password123
+                            </div>
+                        </div>
+                        <button onclick="demoLogin()" class="mt-4 bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-semibold py-2 px-6 rounded-lg transition-all duration-200">
+                            Quick Demo Login
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Logged In State -->
+                <div id="auth-logged-in" class="hidden">
+                    <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-16 h-16 bg-gradient-to-r from-blue-600 to-blue-700 rounded-full flex items-center justify-center">
+                                    <span class="text-2xl text-white">👤</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-2xl font-semibold text-gray-900" id="user-name">Welcome!</h4>
+                                    <p class="text-gray-600" id="user-email"></p>
+                                    <p class="text-sm text-green-600">✅ Successfully authenticated</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-3">
+                                <button onclick="showMyFlights()" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">
+                                    My Flights
+                                </button>
+                                <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">
+                                    Sign Out
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Dashboard -->
+                    <div class="grid md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                            <div class="text-3xl mb-2">✈️</div>
+                            <h3 class="text-2xl font-bold text-gray-900" id="total-flights">0</h3>
+                            <p class="text-gray-600">Total Flights</p>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                            <div class="text-3xl mb-2">🌍</div>
+                            <h3 class="text-2xl font-bold text-gray-900" id="countries-visited">0</h3>
+                            <p class="text-gray-600">Countries Visited</p>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                            <div class="text-3xl mb-2">🏆</div>
+                            <h3 class="text-2xl font-bold text-gray-900" id="miles-flown">0</h3>
+                            <p class="text-gray-600">Miles Flown</p>
+                        </div>
+                    </div>
+
+                    <!-- My Flights Section -->
+                    <div id="my-flights-section" class="hidden">
+                        <div class="bg-white rounded-xl shadow-lg p-8">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="text-2xl font-bold text-gray-900">My Flight History</h3>
+                                <div class="flex space-x-2">
+                                    <button onclick="filterFlights('all')" class="flight-filter-btn active px-4 py-2 rounded-lg bg-blue-600 text-white">All</button>
+                                    <button onclick="filterFlights('upcoming')" class="flight-filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300">Upcoming</button>
+                                    <button onclick="filterFlights('completed')" class="flight-filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300">Completed</button>
+                                    <button onclick="filterFlights('cancelled')" class="flight-filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300">Cancelled</button>
+                                </div>
+                            </div>
+
+                            <div id="flights-list" class="space-y-4">
+                                <!-- Flight cards will be inserted here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sample Flight Cards -->
+    <div class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Sample Flight Results</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">See how beautiful our flight cards look</p>
+            </div>
+            
+            <div class="grid gap-6">
+                <!-- Flight Card 1 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden group hover-lift">
+                    <div class="p-6">
+                        <!-- Airline and Flight Number -->
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900">Delta Airlines</h3>
+                                    <p class="text-sm text-gray-500">DL 123</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-2xl font-bold text-gray-900">$899</p>
+                                <p class="text-sm text-gray-500">per person</p>
+                            </div>
+                        </div>
+
+                        <!-- Flight Route -->
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-gray-900">08:30</p>
+                                <p class="text-sm text-gray-500 font-medium">JFK</p>
+                            </div>
+                            
+                            <div class="flex-1 mx-4">
+                                <div class="relative">
+                                    <div class="absolute inset-0 flex items-center">
+                                        <div class="w-full border-t border-gray-300"></div>
+                                    </div>
+                                    <div class="relative flex justify-center">
+                                        <div class="bg-white px-3">
+                                            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-center mt-2">
+                                    <p class="text-xs text-gray-500">7h 15m</p>
+                                    <p class="text-xs text-gray-500">Direct</p>
+                                </div>
+                            </div>
+
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-gray-900">20:45</p>
+                                <p class="text-sm text-gray-500 font-medium">LHR</p>
+                            </div>
+                        </div>
+
+                        <!-- Action Button -->
+                        <button class="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200 transform group-hover:scale-105 focus:ring-4 focus:ring-blue-300 focus:outline-none">
+                            Select Flight
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add some interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab switching functionality
+            const tabs = document.querySelectorAll('button[class*="flex-1"]');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(t => {
+                        t.classList.remove('bg-white', 'text-gray-900', 'shadow-sm');
+                        t.classList.add('text-gray-600', 'hover:text-gray-900');
+                    });
+                    this.classList.add('bg-white', 'text-gray-900', 'shadow-sm');
+                    this.classList.remove('text-gray-600', 'hover:text-gray-900');
+                });
+            });
+
+            // Business Logic Implementation
+            class TravelBookingApp {
+                constructor() {
+                    this.flights = [
+                        {
+                            id: 'FL001',
+                            airline: 'Delta Airlines',
+                            flightNumber: 'DL 123',
+                            departure: 'JFK',
+                            arrival: 'LHR',
+                            departureTime: '08:30',
+                            arrivalTime: '20:45',
+                            departureDate: '2024-03-15',
+                            duration: '7h 15m',
+                            price: 899,
+                            stops: 0,
+                            availableSeats: 45,
+                            amenities: ['WiFi', 'Entertainment', 'Meals']
+                        },
+                        {
+                            id: 'FL002',
+                            airline: 'British Airways',
+                            flightNumber: 'BA 456',
+                            departure: 'JFK',
+                            arrival: 'LHR',
+                            departureTime: '14:20',
+                            arrivalTime: '01:35',
+                            departureDate: '2024-03-15',
+                            duration: '6h 15m',
+                            price: 1299,
+                            stops: 0,
+                            availableSeats: 23,
+                            amenities: ['WiFi', 'Entertainment', 'Premium Meals', 'Lounge Access']
+                        },
+                        {
+                            id: 'FL003',
+                            airline: 'American Airlines',
+                            flightNumber: 'AA 789',
+                            departure: 'LAX',
+                            arrival: 'NRT',
+                            departureTime: '11:45',
+                            arrivalTime: '16:30',
+                            departureDate: '2024-03-20',
+                            duration: '11h 45m',
+                            price: 1150,
+                            stops: 0,
+                            availableSeats: 67,
+                            amenities: ['WiFi', 'Entertainment', 'Meals']
+                        }
+                    ];
+
+                    this.hotels = [
+                        {
+                            id: 'HTL001',
+                            name: 'The Grand Plaza Hotel',
+                            location: 'New York, NY',
+                            rating: 4.5,
+                            reviewCount: 2847,
+                            pricePerNight: 299,
+                            image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800',
+                            amenities: ['WiFi', 'Pool', 'Gym', 'Spa', 'Restaurant'],
+                            description: 'Luxury hotel in the heart of Manhattan with stunning city views.'
+                        },
+                        {
+                            id: 'HTL002',
+                            name: 'Seaside Resort & Spa',
+                            location: 'Miami Beach, FL',
+                            rating: 4.2,
+                            reviewCount: 1923,
+                            pricePerNight: 189,
+                            image: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800',
+                            amenities: ['Beach Access', 'Pool', 'Spa', 'Restaurant', 'Bar'],
+                            description: 'Beachfront resort with direct ocean access and tropical paradise vibes.'
+                        },
+                        {
+                            id: 'HTL003',
+                            name: 'Mountain Lodge Retreat',
+                            location: 'Aspen, CO',
+                            rating: 4.7,
+                            reviewCount: 1456,
+                            pricePerNight: 425,
+                            image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800',
+                            amenities: ['Ski Access', 'Fireplace', 'Hot Tub', 'Restaurant'],
+                            description: 'Cozy mountain retreat with ski-in/ski-out access.'
+                        }
+                    ];
+
+                    this.bookings = new Map();
+                    this.currentBooking = null;
+                    this.init();
+                }
+
+                init() {
+                    this.setupEventListeners();
+                    this.renderFlights();
+                    this.renderHotels();
+                    this.showNotification('🚀 Travel Booking App with Business Logic Loaded!', 'success');
+                }
+
+                // Dynamic Pricing Algorithm
+                applyDynamicPricing(items, type = 'flight') {
+                    return items.map(item => {
+                        let adjustedPrice = item.price || item.pricePerNight;
+
+                        // Peak season pricing (summer months)
+                        const currentMonth = new Date().getMonth();
+                        if (currentMonth >= 5 && currentMonth <= 8) {
+                            adjustedPrice *= 1.2;
+                        }
+
+                        // Weekend pricing
+                        const currentDay = new Date().getDay();
+                        if (currentDay === 0 || currentDay === 6) {
+                            adjustedPrice *= 1.1;
+                        }
+
+                        // Demand-based pricing
+                        if (type === 'flight' && item.availableSeats < 20) {
+                            adjustedPrice *= 1.15;
+                        } else if (type === 'flight' && item.availableSeats < 50) {
+                            adjustedPrice *= 1.05;
+                        }
+
+                        return {
+                            ...item,
+                            originalPrice: item.price || item.pricePerNight,
+                            price: Math.round(adjustedPrice),
+                            pricePerNight: Math.round(adjustedPrice)
+                        };
+                    });
+                }
+
+                // Search Flights with Business Logic
+                searchFlights(params = {}) {
+                    let results = [...this.flights];
+
+                    // Apply dynamic pricing
+                    results = this.applyDynamicPricing(results, 'flight');
+
+                    // Apply filters
+                    if (params.origin) {
+                        results = results.filter(f => f.departure.includes(params.origin.toUpperCase()));
+                    }
+                    if (params.destination) {
+                        results = results.filter(f => f.arrival.includes(params.destination.toUpperCase()));
+                    }
+                    if (params.maxPrice) {
+                        results = results.filter(f => f.price <= params.maxPrice);
+                    }
+
+                    // Apply sorting
+                    if (params.sortBy === 'price') {
+                        results.sort((a, b) => a.price - b.price);
+                    } else if (params.sortBy === 'duration') {
+                        results.sort((a, b) => this.parseDuration(a.duration) - this.parseDuration(b.duration));
+                    }
+
+                    return results;
+                }
+
+                // Search Hotels with Business Logic
+                searchHotels(params = {}) {
+                    let results = [...this.hotels];
+
+                    // Apply dynamic pricing
+                    results = this.applyDynamicPricing(results, 'hotel');
+
+                    // Apply filters
+                    if (params.location) {
+                        results = results.filter(h => h.location.toLowerCase().includes(params.location.toLowerCase()));
+                    }
+                    if (params.maxPrice) {
+                        results = results.filter(h => h.pricePerNight <= params.maxPrice);
+                    }
+                    if (params.minRating) {
+                        results = results.filter(h => h.rating >= params.minRating);
+                    }
+
+                    // Apply sorting
+                    if (params.sortBy === 'price') {
+                        results.sort((a, b) => a.pricePerNight - b.pricePerNight);
+                    } else if (params.sortBy === 'rating') {
+                        results.sort((a, b) => b.rating - a.rating);
+                    }
+
+                    return results;
+                }
+
+                // Start Booking Process
+                startBooking(type, itemId) {
+                    const bookingId = 'BK' + Date.now() + Math.random().toString(36).substr(2, 6).toUpperCase();
+
+                    this.currentBooking = {
+                        id: bookingId,
+                        type: type,
+                        status: 'draft',
+                        currentStep: 'selection',
+                        steps: type === 'flight' ? ['selection', 'passengers', 'review', 'payment'] : ['selection', 'guests', 'review', 'payment'],
+                        createdAt: new Date().toISOString(),
+                        expiresAt: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
+                        data: {
+                            selection: { [type + 'Id']: itemId }
+                        },
+                        totalPrice: 0
+                    };
+
+                    this.bookings.set(bookingId, this.currentBooking);
+                    this.showBookingModal();
+
+                    // Auto-expire booking after 30 minutes
+                    setTimeout(() => {
+                        if (this.currentBooking && this.currentBooking.status === 'draft') {
+                            this.currentBooking.status = 'expired';
+                            this.showNotification('Booking expired. Please start a new booking.', 'warning');
+                        }
+                    }, 30 * 60 * 1000);
+
+                    return bookingId;
+                }
+
+                // Process Payment with Business Logic
+                async processPayment(paymentData) {
+                    return new Promise((resolve) => {
+                        // Simulate payment processing delay
+                        setTimeout(() => {
+                            // 95% success rate simulation
+                            const isSuccessful = Math.random() > 0.05;
+
+                            if (isSuccessful) {
+                                const transactionId = 'txn_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                                const confirmationCode = Math.random().toString(36).substr(2, 8).toUpperCase();
+
+                                if (this.currentBooking) {
+                                    this.currentBooking.status = 'confirmed';
+                                    this.currentBooking.confirmationCode = confirmationCode;
+                                    this.currentBooking.paymentTransactionId = transactionId;
+                                    this.currentBooking.confirmedAt = new Date().toISOString();
+                                }
+
+                                resolve({
+                                    success: true,
+                                    transactionId,
+                                    confirmationCode,
+                                    receipt: {
+                                        id: 'receipt_' + transactionId,
+                                        amount: paymentData.amount,
+                                        date: new Date().toISOString(),
+                                        paymentMethod: paymentData.paymentMethod
+                                    }
+                                });
+                            } else {
+                                resolve({
+                                    success: false,
+                                    error: 'Payment was declined by your bank. Please try a different payment method.'
+                                });
+                            }
+                        }, 2000);
+                    });
+                }
+
+                // Utility Functions
+                parseDuration(duration) {
+                    const match = duration.match(/(\d+)h\s*(\d+)?m?/);
+                    if (!match) return 0;
+                    const hours = parseInt(match[1]) || 0;
+                    const minutes = parseInt(match[2]) || 0;
+                    return hours * 60 + minutes;
+                }
+
+                formatPrice(price, originalPrice) {
+                    if (originalPrice && originalPrice !== price) {
+                        return `<span class="text-red-600 font-bold">$${price}</span> <span class="text-gray-400 line-through text-sm">$${originalPrice}</span>`;
+                    }
+                    return `<span class="font-bold">$${price}</span>`;
+                }
+
+                showNotification(message, type = 'info') {
+                    const notification = document.createElement('div');
+                    notification.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg max-w-sm transition-all duration-300 ${
+                        type === 'success' ? 'bg-green-500 text-white' :
+                        type === 'error' ? 'bg-red-500 text-white' :
+                        type === 'warning' ? 'bg-yellow-500 text-black' :
+                        'bg-blue-500 text-white'
+                    }`;
+                    notification.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <span>${message}</span>
+                            <button onclick="this.parentElement.parentElement.remove()" class="ml-4 text-lg hover:opacity-75">&times;</button>
+                        </div>
+                    `;
+                    document.body.appendChild(notification);
+
+                    setTimeout(() => {
+                        if (notification.parentElement) {
+                            notification.remove();
+                        }
+                    }, 5000);
+                }
+
+                setupEventListeners() {
+                    // Search functionality
+                    const searchBtn = document.querySelector('.search-btn');
+                    if (searchBtn) {
+                        searchBtn.addEventListener('click', () => {
+                            this.performSearch();
+                        });
+                    }
+
+                    // Demo booking buttons
+                    document.addEventListener('click', (e) => {
+                        if (e.target.classList.contains('book-flight-btn')) {
+                            const flightId = e.target.dataset.flightId;
+                            this.startBooking('flight', flightId);
+                        }
+                        if (e.target.classList.contains('book-hotel-btn')) {
+                            const hotelId = e.target.dataset.hotelId;
+                            this.startBooking('hotel', hotelId);
+                        }
+                    });
+                }
+
+                performSearch() {
+                    const origin = document.querySelector('input[placeholder="From"]')?.value;
+                    const destination = document.querySelector('input[placeholder="To"]')?.value;
+
+                    if (origin || destination) {
+                        const results = this.searchFlights({ origin, destination });
+                        this.showNotification(`Found ${results.length} flights with dynamic pricing applied!`, 'success');
+                        this.renderFlights(results);
+                    }
+                }
+
+                renderFlights(flights = null) {
+                    const flightsToRender = flights || this.applyDynamicPricing(this.flights, 'flight');
+                    // This would render flights in a real implementation
+                    console.log('Rendering flights with business logic:', flightsToRender);
+                }
+
+                renderHotels(hotels = null) {
+                    const hotelsToRender = hotels || this.applyDynamicPricing(this.hotels, 'hotel');
+                    // This would render hotels in a real implementation
+                    console.log('Rendering hotels with business logic:', hotelsToRender);
+                }
+
+                showBookingModal() {
+                    this.showNotification(`Booking started! ID: ${this.currentBooking.id}`, 'success');
+                    console.log('Current booking:', this.currentBooking);
+                }
+            }
+
+            // Initialize the app
+            const app = new TravelBookingApp();
+
+            // Authentication System
+            class AuthSystem {
+                constructor() {
+                    this.currentUser = null;
+                    this.users = new Map([
+                        ['john.doe@example.com', {
+                            id: 'user_1',
+                            email: 'john.doe@example.com',
+                            password: 'password123',
+                            firstName: 'John',
+                            lastName: 'Doe',
+                            phone: '+1-555-0123',
+                            isEmailVerified: true,
+                            createdAt: new Date('2023-01-15').toISOString()
+                        }],
+                        ['jane.smith@example.com', {
+                            id: 'user_2',
+                            email: 'jane.smith@example.com',
+                            password: 'securepass456',
+                            firstName: 'Jane',
+                            lastName: 'Smith',
+                            phone: '+1-555-0456',
+                            isEmailVerified: true,
+                            createdAt: new Date('2023-02-10').toISOString()
+                        }]
+                    ]);
+                    this.loadStoredAuth();
+                }
+
+                async login(email, password) {
+                    // Simulate API delay
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+
+                    const user = this.users.get(email);
+                    if (!user || user.password !== password) {
+                        throw new Error('Invalid email or password');
+                    }
+
+                    // Remove password from user object for security
+                    const { password: _, ...safeUser } = user;
+                    this.currentUser = safeUser;
+
+                    // Store in localStorage
+                    localStorage.setItem('travel_app_user', JSON.stringify(safeUser));
+
+                    return safeUser;
+                }
+
+                async register(userData) {
+                    // Simulate API delay
+                    await new Promise(resolve => setTimeout(resolve, 1200));
+
+                    if (this.users.has(userData.email)) {
+                        throw new Error('User with this email already exists');
+                    }
+
+                    const newUser = {
+                        id: 'user_' + Date.now(),
+                        ...userData,
+                        isEmailVerified: false,
+                        createdAt: new Date().toISOString()
+                    };
+
+                    this.users.set(userData.email, newUser);
+
+                    // Remove password from user object for security
+                    const { password: _, ...safeUser } = newUser;
+                    this.currentUser = safeUser;
+
+                    // Store in localStorage
+                    localStorage.setItem('travel_app_user', JSON.stringify(safeUser));
+
+                    return safeUser;
+                }
+
+                logout() {
+                    this.currentUser = null;
+                    localStorage.removeItem('travel_app_user');
+                    this.updateAuthUI();
+                }
+
+                loadStoredAuth() {
+                    try {
+                        const storedUser = localStorage.getItem('travel_app_user');
+                        if (storedUser) {
+                            this.currentUser = JSON.parse(storedUser);
+                        }
+                    } catch (error) {
+                        console.error('Error loading stored auth:', error);
+                        localStorage.removeItem('travel_app_user');
+                    }
+                    this.updateAuthUI();
+                }
+
+                updateAuthUI() {
+                    const loggedOutSection = document.getElementById('auth-logged-out');
+                    const loggedInSection = document.getElementById('auth-logged-in');
+                    const userName = document.getElementById('user-name');
+                    const userEmail = document.getElementById('user-email');
+
+                    if (this.currentUser) {
+                        loggedOutSection.classList.add('hidden');
+                        loggedInSection.classList.remove('hidden');
+                        userName.textContent = `Welcome, ${this.currentUser.firstName}!`;
+                        userEmail.textContent = this.currentUser.email;
+                        this.updateUserStats();
+                    } else {
+                        loggedOutSection.classList.remove('hidden');
+                        loggedInSection.classList.add('hidden');
+                    }
+                }
+
+                updateUserStats() {
+                    const userFlights = this.getUserFlights();
+                    const totalFlights = userFlights.length;
+                    const countriesVisited = new Set(userFlights.map(f => f.arrivalCountry)).size;
+                    const milesFlown = userFlights.reduce((total, flight) => total + (flight.miles || 0), 0);
+
+                    document.getElementById('total-flights').textContent = totalFlights;
+                    document.getElementById('countries-visited').textContent = countriesVisited;
+                    document.getElementById('miles-flown').textContent = milesFlown.toLocaleString();
+                }
+
+                getUserFlights() {
+                    if (!this.currentUser) return [];
+
+                    // Mock flight data for the current user
+                    return [
+                        {
+                            id: 'BK001',
+                            bookingReference: 'ABC123',
+                            airline: 'Delta Airlines',
+                            flightNumber: 'DL 123',
+                            departure: 'JFK',
+                            arrival: 'LHR',
+                            departureCity: 'New York',
+                            arrivalCity: 'London',
+                            departureCountry: 'USA',
+                            arrivalCountry: 'UK',
+                            departureDate: '2024-03-15',
+                            departureTime: '08:30',
+                            arrivalDate: '2024-03-16',
+                            arrivalTime: '20:45',
+                            duration: '7h 15m',
+                            status: 'completed',
+                            price: 899,
+                            miles: 3459,
+                            seat: '12A',
+                            class: 'Economy',
+                            gate: 'A12',
+                            terminal: '4'
+                        },
+                        {
+                            id: 'BK002',
+                            bookingReference: 'DEF456',
+                            airline: 'British Airways',
+                            flightNumber: 'BA 456',
+                            departure: 'LHR',
+                            arrival: 'CDG',
+                            departureCity: 'London',
+                            arrivalCity: 'Paris',
+                            departureCountry: 'UK',
+                            arrivalCountry: 'France',
+                            departureDate: '2024-03-20',
+                            departureTime: '14:20',
+                            arrivalDate: '2024-03-20',
+                            arrivalTime: '17:35',
+                            duration: '1h 15m',
+                            status: 'upcoming',
+                            price: 299,
+                            miles: 214,
+                            seat: '8F',
+                            class: 'Business',
+                            gate: 'B7',
+                            terminal: '5'
+                        },
+                        {
+                            id: 'BK003',
+                            bookingReference: 'GHI789',
+                            airline: 'American Airlines',
+                            flightNumber: 'AA 789',
+                            departure: 'LAX',
+                            arrival: 'NRT',
+                            departureCity: 'Los Angeles',
+                            arrivalCity: 'Tokyo',
+                            departureCountry: 'USA',
+                            arrivalCountry: 'Japan',
+                            departureDate: '2024-04-10',
+                            departureTime: '11:45',
+                            arrivalDate: '2024-04-11',
+                            arrivalTime: '16:30',
+                            duration: '11h 45m',
+                            status: 'upcoming',
+                            price: 1150,
+                            miles: 5434,
+                            seat: '15C',
+                            class: 'Economy',
+                            gate: 'TBD',
+                            terminal: 'TBIT'
+                        },
+                        {
+                            id: 'BK004',
+                            bookingReference: 'JKL012',
+                            airline: 'Lufthansa',
+                            flightNumber: 'LH 441',
+                            departure: 'FRA',
+                            arrival: 'JFK',
+                            departureCity: 'Frankfurt',
+                            arrivalCity: 'New York',
+                            departureCountry: 'Germany',
+                            arrivalCountry: 'USA',
+                            departureDate: '2024-02-28',
+                            departureTime: '10:15',
+                            arrivalDate: '2024-02-28',
+                            arrivalTime: '13:45',
+                            duration: '8h 30m',
+                            status: 'completed',
+                            price: 756,
+                            miles: 3851,
+                            seat: '23B',
+                            class: 'Economy',
+                            gate: 'A8',
+                            terminal: '1'
+                        },
+                        {
+                            id: 'BK005',
+                            bookingReference: 'MNO345',
+                            airline: 'Emirates',
+                            flightNumber: 'EK 205',
+                            departure: 'DXB',
+                            arrival: 'SYD',
+                            departureCity: 'Dubai',
+                            arrivalCity: 'Sydney',
+                            departureCountry: 'UAE',
+                            arrivalCountry: 'Australia',
+                            departureDate: '2024-01-15',
+                            departureTime: '02:35',
+                            arrivalDate: '2024-01-15',
+                            arrivalTime: '22:10',
+                            duration: '14h 35m',
+                            status: 'cancelled',
+                            price: 1899,
+                            miles: 7487,
+                            seat: '7A',
+                            class: 'Business',
+                            gate: 'C22',
+                            terminal: '3',
+                            cancellationReason: 'Weather conditions'
+                        }
+                    ];
+                }
+
+                isAuthenticated() {
+                    return this.currentUser !== null;
+                }
+
+                getCurrentUser() {
+                    return this.currentUser;
+                }
+            }
+
+            // Initialize auth system
+            const authSystem = new AuthSystem();
+
+            // Global auth functions
+            window.showLoginModal = function() {
+                showAuthModal('login');
+            };
+
+            window.showRegisterModal = function() {
+                showAuthModal('register');
+            };
+
+            window.demoLogin = async function() {
+                try {
+                    app.showNotification('Logging in with demo credentials...', 'info');
+                    await authSystem.login('john.doe@example.com', 'password123');
+                    app.showNotification('Successfully logged in! Welcome back, John!', 'success');
+                } catch (error) {
+                    app.showNotification('Login failed: ' + error.message, 'error');
+                }
+            };
+
+            window.logout = function() {
+                authSystem.logout();
+                app.showNotification('Successfully logged out!', 'success');
+            };
+
+            window.showMyFlights = function() {
+                const flightsSection = document.getElementById('my-flights-section');
+                if (flightsSection.classList.contains('hidden')) {
+                    flightsSection.classList.remove('hidden');
+                    displayUserFlights();
+                    app.showNotification('Loading your flight history...', 'info');
+                } else {
+                    flightsSection.classList.add('hidden');
+                }
+            };
+
+            window.filterFlights = function(filter) {
+                // Update active filter button
+                document.querySelectorAll('.flight-filter-btn').forEach(btn => {
+                    btn.classList.remove('active', 'bg-blue-600', 'text-white');
+                    btn.classList.add('bg-gray-200', 'text-gray-700');
+                });
+                event.target.classList.add('active', 'bg-blue-600', 'text-white');
+                event.target.classList.remove('bg-gray-200', 'text-gray-700');
+
+                displayUserFlights(filter);
+            };
+
+            function displayUserFlights(filter = 'all') {
+                const flightsList = document.getElementById('flights-list');
+                const userFlights = authSystem.getUserFlights();
+
+                let filteredFlights = userFlights;
+                if (filter !== 'all') {
+                    filteredFlights = userFlights.filter(flight => flight.status === filter);
+                }
+
+                if (filteredFlights.length === 0) {
+                    flightsList.innerHTML = `
+                        <div class="text-center py-12">
+                            <div class="text-6xl mb-4">✈️</div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">No flights found</h3>
+                            <p class="text-gray-600">No flights match the selected filter.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                flightsList.innerHTML = filteredFlights.map(flight => createFlightCard(flight)).join('');
+            }
+
+            function createFlightCard(flight) {
+                const statusColors = {
+                    completed: 'bg-green-100 text-green-800',
+                    upcoming: 'bg-blue-100 text-blue-800',
+                    cancelled: 'bg-red-100 text-red-800'
+                };
+
+                const statusIcons = {
+                    completed: '✅',
+                    upcoming: '🕒',
+                    cancelled: '❌'
+                };
+
+                return `
+                    <div class="border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-all duration-300">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                    <span class="text-xl">✈️</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-semibold text-gray-900">${flight.airline}</h4>
+                                    <p class="text-sm text-gray-500">${flight.flightNumber} • ${flight.bookingReference}</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${statusColors[flight.status]}">
+                                    ${statusIcons[flight.status]} ${flight.status.charAt(0).toUpperCase() + flight.status.slice(1)}
+                                </span>
+                                <p class="text-lg font-bold text-gray-900 mt-1">$${flight.price}</p>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-3 gap-6 mb-4">
+                            <!-- Departure -->
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-gray-900">${flight.departureTime}</p>
+                                <p class="text-sm font-medium text-gray-700">${flight.departure}</p>
+                                <p class="text-xs text-gray-500">${flight.departureCity}</p>
+                                <p class="text-xs text-gray-500">${flight.departureDate}</p>
+                            </div>
+
+                            <!-- Flight Info -->
+                            <div class="text-center">
+                                <div class="flex items-center justify-center mb-2">
+                                    <div class="w-full border-t border-gray-300 relative">
+                                        <div class="absolute inset-0 flex items-center justify-center">
+                                            <div class="bg-white px-2">
+                                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                                                </svg>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-gray-600">${flight.duration}</p>
+                                <p class="text-xs text-gray-500">${flight.class}</p>
+                                ${flight.seat ? `<p class="text-xs text-gray-500">Seat ${flight.seat}</p>` : ''}
+                            </div>
+
+                            <!-- Arrival -->
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-gray-900">${flight.arrivalTime}</p>
+                                <p class="text-sm font-medium text-gray-700">${flight.arrival}</p>
+                                <p class="text-xs text-gray-500">${flight.arrivalCity}</p>
+                                <p class="text-xs text-gray-500">${flight.arrivalDate}</p>
+                            </div>
+                        </div>
+
+                        <!-- Additional Info -->
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                            <div class="flex items-center space-x-4 text-sm text-gray-600">
+                                ${flight.gate && flight.gate !== 'TBD' ? `<span>Gate: ${flight.gate}</span>` : ''}
+                                ${flight.terminal ? `<span>Terminal: ${flight.terminal}</span>` : ''}
+                                ${flight.miles ? `<span>${flight.miles.toLocaleString()} miles</span>` : ''}
+                            </div>
+                            <div class="flex space-x-2">
+                                ${flight.status === 'upcoming' ? `
+                                    <button onclick="checkInFlight('${flight.id}')" class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white text-sm rounded-lg transition-colors duration-200">
+                                        Check In
+                                    </button>
+                                ` : ''}
+                                <button onclick="viewFlightDetails('${flight.id}')" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm rounded-lg transition-colors duration-200">
+                                    View Details
+                                </button>
+                                ${flight.status === 'upcoming' ? `
+                                    <button onclick="cancelFlight('${flight.id}')" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-sm rounded-lg transition-colors duration-200">
+                                        Cancel
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+
+                        ${flight.cancellationReason ? `
+                            <div class="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg">
+                                <p class="text-sm text-red-700">
+                                    <strong>Cancellation Reason:</strong> ${flight.cancellationReason}
+                                </p>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+
+            // Modal functionality
+            function showAuthModal(type) {
+                const modalHTML = type === 'login' ? createLoginModal() : createRegisterModal();
+
+                // Create modal container
+                const modalContainer = document.createElement('div');
+                modalContainer.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4';
+                modalContainer.innerHTML = modalHTML;
+
+                // Add to body
+                document.body.appendChild(modalContainer);
+
+                // Close modal when clicking outside
+                modalContainer.addEventListener('click', (e) => {
+                    if (e.target === modalContainer) {
+                        document.body.removeChild(modalContainer);
+                    }
+                });
+
+                // Setup form submission
+                const form = modalContainer.querySelector('form');
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+
+                    const formData = new FormData(form);
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.textContent;
+
+                    try {
+                        submitBtn.disabled = true;
+                        submitBtn.innerHTML = '<div class="flex items-center justify-center"><svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>Processing...</div>';
+
+                        if (type === 'login') {
+                            await authSystem.login(formData.get('email'), formData.get('password'));
+                            app.showNotification('Successfully logged in!', 'success');
+                        } else {
+                            const userData = {
+                                email: formData.get('email'),
+                                password: formData.get('password'),
+                                firstName: formData.get('firstName'),
+                                lastName: formData.get('lastName'),
+                                phone: formData.get('phone')
+                            };
+
+                            if (formData.get('password') !== formData.get('confirmPassword')) {
+                                throw new Error('Passwords do not match');
+                            }
+
+                            await authSystem.register(userData);
+                            app.showNotification('Account created successfully!', 'success');
+                        }
+
+                        document.body.removeChild(modalContainer);
+
+                    } catch (error) {
+                        app.showNotification(error.message, 'error');
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = originalText;
+                    }
+                });
+            }
+
+            function createLoginModal() {
+                return `
+                    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full mx-4 p-8">
+                        <div class="text-center mb-8">
+                            <h2 class="text-3xl font-bold text-gray-900 mb-2">Welcome Back</h2>
+                            <p class="text-gray-600">Sign in to your account</p>
+                        </div>
+
+                        <form class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                <input type="email" name="email" required
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                       placeholder="Enter your email" value="john.doe@example.com">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                                <input type="password" name="password" required
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                       placeholder="Enter your password" value="password123">
+                            </div>
+
+                            <button type="submit"
+                                    class="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200">
+                                Sign In
+                            </button>
+                        </form>
+
+                        <div class="mt-6 text-center">
+                            <p class="text-sm text-gray-600">
+                                Don't have an account?
+                                <button onclick="document.body.removeChild(this.closest('.fixed')); showRegisterModal();"
+                                        class="text-blue-600 hover:text-blue-500 font-medium">Sign up here</button>
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            function createRegisterModal() {
+                return `
+                    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full mx-4 p-8 max-h-screen overflow-y-auto">
+                        <div class="text-center mb-8">
+                            <h2 class="text-3xl font-bold text-gray-900 mb-2">Create Account</h2>
+                            <p class="text-gray-600">Join us and start your journey</p>
+                        </div>
+
+                        <form class="space-y-4">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                                    <input type="text" name="firstName" required
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                           placeholder="John">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                                    <input type="text" name="lastName" required
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                           placeholder="Doe">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                <input type="email" name="email" required
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                       placeholder="john.doe@example.com">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Phone (optional)</label>
+                                <input type="tel" name="phone"
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                       placeholder="+1 (555) 123-4567">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                                <input type="password" name="password" required
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                       placeholder="Create a strong password">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
+                                <input type="password" name="confirmPassword" required
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                       placeholder="Confirm your password">
+                            </div>
+
+                            <button type="submit"
+                                    class="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200">
+                                Create Account
+                            </button>
+                        </form>
+
+                        <div class="mt-6 text-center">
+                            <p class="text-sm text-gray-600">
+                                Already have an account?
+                                <button onclick="document.body.removeChild(this.closest('.fixed')); showLoginModal();"
+                                        class="text-blue-600 hover:text-blue-500 font-medium">Sign in here</button>
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Flight action functions
+            window.checkInFlight = function(flightId) {
+                app.showNotification('Check-in process started! You can check in 24 hours before departure.', 'success');
+
+                // In a real app, this would open a check-in modal or redirect to check-in page
+                setTimeout(() => {
+                    app.showNotification('Check-in completed! Mobile boarding pass sent to your email.', 'success');
+                }, 2000);
+            };
+
+            window.viewFlightDetails = function(flightId) {
+                const userFlights = authSystem.getUserFlights();
+                const flight = userFlights.find(f => f.id === flightId);
+
+                if (!flight) {
+                    app.showNotification('Flight not found', 'error');
+                    return;
+                }
+
+                // Create detailed flight modal
+                const modalHTML = `
+                    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full mx-4 p-8 max-h-screen overflow-y-auto">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-2xl font-bold text-gray-900">Flight Details</h2>
+                            <button onclick="this.closest('.fixed').remove()" class="text-gray-400 hover:text-gray-600">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="space-y-6">
+                            <!-- Flight Header -->
+                            <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-xl p-6">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h3 class="text-xl font-semibold">${flight.airline}</h3>
+                                        <p class="opacity-90">${flight.flightNumber}</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-2xl font-bold">$${flight.price}</p>
+                                        <p class="opacity-90">Booking: ${flight.bookingReference}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Route Information -->
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-gray-50 rounded-lg p-4">
+                                    <h4 class="font-semibold text-gray-900 mb-2">Departure</h4>
+                                    <p class="text-2xl font-bold text-gray-900">${flight.departureTime}</p>
+                                    <p class="text-gray-700">${flight.departureDate}</p>
+                                    <p class="text-gray-600">${flight.departure} - ${flight.departureCity}</p>
+                                    ${flight.gate && flight.gate !== 'TBD' ? `<p class="text-sm text-blue-600 mt-1">Gate: ${flight.gate}</p>` : ''}
+                                    ${flight.terminal ? `<p class="text-sm text-blue-600">Terminal: ${flight.terminal}</p>` : ''}
+                                </div>
+
+                                <div class="bg-gray-50 rounded-lg p-4">
+                                    <h4 class="font-semibold text-gray-900 mb-2">Arrival</h4>
+                                    <p class="text-2xl font-bold text-gray-900">${flight.arrivalTime}</p>
+                                    <p class="text-gray-700">${flight.arrivalDate}</p>
+                                    <p class="text-gray-600">${flight.arrival} - ${flight.arrivalCity}</p>
+                                    <p class="text-sm text-gray-500 mt-1">Duration: ${flight.duration}</p>
+                                </div>
+                            </div>
+
+                            <!-- Flight Details -->
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-3">Flight Information</h4>
+                                    <div class="space-y-2 text-sm">
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-600">Class:</span>
+                                            <span class="font-medium">${flight.class}</span>
+                                        </div>
+                                        ${flight.seat ? `
+                                            <div class="flex justify-between">
+                                                <span class="text-gray-600">Seat:</span>
+                                                <span class="font-medium">${flight.seat}</span>
+                                            </div>
+                                        ` : ''}
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-600">Status:</span>
+                                            <span class="font-medium capitalize">${flight.status}</span>
+                                        </div>
+                                        ${flight.miles ? `
+                                            <div class="flex justify-between">
+                                                <span class="text-gray-600">Miles:</span>
+                                                <span class="font-medium">${flight.miles.toLocaleString()}</span>
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-3">Passenger Information</h4>
+                                    <div class="space-y-2 text-sm">
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-600">Name:</span>
+                                            <span class="font-medium">${authSystem.currentUser.firstName} ${authSystem.currentUser.lastName}</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-600">Email:</span>
+                                            <span class="font-medium">${authSystem.currentUser.email}</span>
+                                        </div>
+                                        ${authSystem.currentUser.phone ? `
+                                            <div class="flex justify-between">
+                                                <span class="text-gray-600">Phone:</span>
+                                                <span class="font-medium">${authSystem.currentUser.phone}</span>
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                </div>
+                            </div>
+
+                            ${flight.status === 'upcoming' ? `
+                                <div class="flex space-x-3">
+                                    <button onclick="checkInFlight('${flight.id}'); this.closest('.fixed').remove();" class="flex-1 bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200">
+                                        Check In
+                                    </button>
+                                    <button onclick="cancelFlight('${flight.id}'); this.closest('.fixed').remove();" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200">
+                                        Cancel Flight
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+
+                // Create and show modal
+                const modalContainer = document.createElement('div');
+                modalContainer.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4';
+                modalContainer.innerHTML = modalHTML;
+                document.body.appendChild(modalContainer);
+
+                // Close modal when clicking outside
+                modalContainer.addEventListener('click', (e) => {
+                    if (e.target === modalContainer) {
+                        document.body.removeChild(modalContainer);
+                    }
+                });
+            };
+
+            window.cancelFlight = function(flightId) {
+                if (confirm('Are you sure you want to cancel this flight? Cancellation fees may apply.')) {
+                    app.showNotification('Flight cancellation initiated. You will receive a confirmation email shortly.', 'info');
+
+                    // In a real app, this would call the cancellation API
+                    setTimeout(() => {
+                        app.showNotification('Flight cancelled successfully. Refund will be processed within 5-7 business days.', 'success');
+                        // Refresh the flights list
+                        displayUserFlights();
+                    }, 2000);
+                }
+            };
+        });
+    </script>
+</body>
+</html>
